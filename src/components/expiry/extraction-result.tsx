@@ -13,6 +13,10 @@ import {
 } from "lucide-react";
 import { saveExpiryItemAction } from "@/app/actions/save-expiry";
 import { EmailSignInForm } from "@/components/auth/email-sign-in-form";
+import {
+  clearPendingExpiry,
+  storePendingExpiry,
+} from "@/components/expiry/pending-expiry-saver";
 import { pricingConfig } from "@/config/pricing";
 import type { ExtractionResult as ExtractionResultModel } from "@/services/extraction/types";
 
@@ -59,12 +63,14 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
       const saveResult = await saveExpiryItemAction(result);
 
       if (saveResult.ok) {
+        clearPendingExpiry();
         setTrackState("saved");
         setTrackMessage("Due has this now.");
         return;
       }
 
       if (saveResult.reason === "auth_required") {
+        storePendingExpiry(result);
         setTrackState("auth_required");
         setTrackMessage(saveResult.message);
         return;

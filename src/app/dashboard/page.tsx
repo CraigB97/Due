@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Crown, ShieldCheck } from "lucide-react";
 import { EmailSignInForm } from "@/components/auth/email-sign-in-form";
 import { DueLogo, DueLogoLink } from "@/components/brand/due-logo";
+import { PendingExpirySaver } from "@/components/expiry/pending-expiry-saver";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { pricingConfig } from "@/config/pricing";
 import { getCurrentUser } from "@/services/auth/session";
@@ -458,6 +459,7 @@ export default async function DashboardPage({
           trackedExpiryCount={entitlements.trackedExpiryCount}
           trackedExpiryLimit={entitlements.limits.trackedExpiries}
         />
+        <PendingExpirySaver />
 
         <section className="mt-8 space-y-4">
           {items.length > 0 ? (
