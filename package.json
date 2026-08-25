@@ -1,0 +1,38 @@
+{
+  "name": "due",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Due helps users never miss an expiry date.",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "config:check": "node --experimental-strip-types scripts/check-production-config.ts",
+    "start": "next start",
+    "lint": "eslint .",
+    "reminders:process": "node --experimental-strip-types scripts/process-reminders.ts",
+    "test": "node --test --experimental-strip-types src/services/auth/*.test.ts src/services/billing/*.test.ts src/services/config/*.test.ts src/services/entitlements/*.test.ts src/services/extraction/*.test.ts src/services/extraction/ssl/*.test.ts src/services/expiry-items/*.test.ts src/services/notifications/*.test.ts src/services/notifications/providers/*.test.ts src/services/reminders/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "lucide-react": "^1.33.0",
+    "next": "^16.3.2",
+    "pg": "^8.23.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.2",
+    "postcss": "^8.5.26",
+    "prettier": "^3.9.6",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3"
+  }
+}

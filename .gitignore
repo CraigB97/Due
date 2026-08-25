@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+
+# next
+.next/
+out/
+
+# production
+build/
+dist/
+
+# local env
+.env
+.env.local
+.env.development.local
+.env.production
+.env.production.local
+.env.test.local
+.env*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# misc
+.DS_Store
+*.pem
+*.sqlite
+*.sqlite3
+
+# tooling
+.vercel/
+coverage/
+tsconfig.tsbuildinfo
+data/
