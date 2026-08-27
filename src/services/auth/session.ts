@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { env } from "../../lib/env.ts";
 import { sendEmail } from "../notifications/email-service.ts";
+import { escapeHtml } from "../notifications/html.ts";
 import {
   createSession,
   deleteSessionByTokenHash,
@@ -38,6 +39,8 @@ function buildMagicLinkEmail({
 }) {
   const verifyUrl = new URL("/auth/verify", env.appUrl);
   verifyUrl.searchParams.set("token", token);
+  const escapedEmail = escapeHtml(email);
+  const escapedVerifyUrl = escapeHtml(verifyUrl.toString());
 
   const text = [
     "Due",
@@ -52,8 +55,8 @@ function buildMagicLinkEmail({
       <div style="max-width: 520px; margin: 0 auto; background: #fff9ef; border: 1px solid #dfd2bf; border-radius: 24px; padding: 28px;">
         <p style="margin: 0 0 20px; color: #6f511f; font-weight: 700;">Due</p>
         <h1 style="margin: 0; font-size: 28px; line-height: 1.15;">Open your Due account.</h1>
-        <p style="margin: 16px 0 24px; color: #6d665b; line-height: 1.6;">Use this secure link to continue as ${email}.</p>
-        <a href="${verifyUrl.toString()}" style="display: inline-block; background: #11100d; color: #ffffff; text-decoration: none; border-radius: 999px; padding: 13px 20px; font-weight: 700;">Open Due</a>
+        <p style="margin: 16px 0 24px; color: #6d665b; line-height: 1.6;">Use this secure link to continue as ${escapedEmail}.</p>
+        <a href="${escapedVerifyUrl}" style="display: inline-block; background: #11100d; color: #ffffff; text-decoration: none; border-radius: 999px; padding: 13px 20px; font-weight: 700;">Open Due</a>
         <p style="margin: 24px 0 0; color: #6d665b; font-size: 14px; line-height: 1.6;">If you did not request this, you can ignore this email.</p>
       </div>
     </div>

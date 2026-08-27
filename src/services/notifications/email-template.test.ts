@@ -33,3 +33,19 @@ test("builds a premium reminder email payload", () => {
   assert.match(email.text, /Expiry date: 12 October 2026/);
   assert.match(email.html, /Open Due Vault/);
 });
+
+test("escapes reminder email HTML values", () => {
+  const email = buildReminderEmail({
+    appUrl: "https://due.example",
+    assetName: "AWS <script>",
+    assetType: "Certification",
+    expiryDate: "2027-02-18T00:00:00.000Z",
+    sourceDetails: "User text <b>input</b>",
+    reminder,
+  });
+
+  assert.match(email.html, /AWS &lt;script&gt;/);
+  assert.match(email.html, /User text &lt;b&gt;input&lt;\/b&gt;/);
+  assert.doesNotMatch(email.html, /<script>/);
+  assert.doesNotMatch(email.html, /<b>input<\/b>/);
+});
