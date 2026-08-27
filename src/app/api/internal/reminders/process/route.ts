@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import {
   getRuntimeConfiguration,
-  validateProductionConfiguration,
+  validateReminderProcessingConfiguration,
 } from "@/services/config/runtime";
 import { processPendingReminders } from "@/services/reminders/processor";
 
@@ -18,7 +18,8 @@ function isAuthorized(request: NextRequest, cronSecret?: string) {
 
 export async function GET(request: NextRequest) {
   const config = getRuntimeConfiguration();
-  const productionConfiguration = validateProductionConfiguration(config);
+  const productionConfiguration =
+    validateReminderProcessingConfiguration(config);
 
   if (!isAuthorized(request, config.cronSecret)) {
     return Response.json({ ok: false, error: "Unauthorized" }, { status: 401 });

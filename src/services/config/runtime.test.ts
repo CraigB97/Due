@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   type RuntimeConfiguration,
   validateProductionConfiguration,
+  validateReminderProcessingConfiguration,
 } from "./runtime.ts";
 
 const baseConfig: RuntimeConfiguration = {
@@ -53,6 +54,21 @@ describe("runtime configuration", () => {
       stripeProPriceId: "price_due_pro",
       stripeSecretKey: "sk_test_example",
       stripeWebhookSecret: "whsec_example",
+      supabaseDatabaseUrl: "postgresql://example",
+    });
+
+    assert.equal(result.ok, true);
+  });
+
+  it("allows reminder processing without Stripe configuration", () => {
+    const result = validateReminderProcessingConfiguration({
+      ...baseConfig,
+      appUrl: "https://due.example.com",
+      cronSecret: "secret",
+      databaseProvider: "supabase-postgres",
+      emailApiKey: "email-key",
+      emailFromAddress: "Due <reminders@example.com>",
+      nodeEnv: "production",
       supabaseDatabaseUrl: "postgresql://example",
     });
 

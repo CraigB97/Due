@@ -95,3 +95,52 @@ export function validateProductionConfiguration(
     warnings: [] as string[],
   };
 }
+
+export function validateReminderProcessingConfiguration(
+  config = getRuntimeConfiguration(),
+) {
+  const missing: string[] = [];
+
+  if (config.nodeEnv !== "production") {
+    return {
+      ok: true as const,
+      warnings: [] as string[],
+    };
+  }
+
+  if (config.databaseProvider !== "supabase-postgres") {
+    missing.push("DUE_DATABASE_PROVIDER=supabase-postgres");
+  }
+
+  if (!config.appUrl || config.appUrl.includes("localhost")) {
+    missing.push("NEXT_PUBLIC_APP_URL");
+  }
+
+  if (!config.supabaseDatabaseUrl) {
+    missing.push("SUPABASE_DATABASE_URL");
+  }
+
+  if (!config.cronSecret) {
+    missing.push("CRON_SECRET");
+  }
+
+  if (!config.emailApiKey) {
+    missing.push("EMAIL_API_KEY");
+  }
+
+  if (!config.emailFromAddress) {
+    missing.push("EMAIL_FROM_ADDRESS");
+  }
+
+  if (missing.length > 0) {
+    return {
+      ok: false as const,
+      missing,
+    };
+  }
+
+  return {
+    ok: true as const,
+    warnings: [] as string[],
+  };
+}
