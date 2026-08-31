@@ -16,7 +16,10 @@ type PgPool = {
 
 type PgModule = {
   Pool: new (config: {
+    allowExitOnIdle?: boolean;
+    connectionTimeoutMillis?: number;
     connectionString: string;
+    idleTimeoutMillis?: number;
     max?: number;
     ssl?: { rejectUnauthorized: boolean };
   }) => PgPool;
@@ -46,9 +49,14 @@ export async function getPostgresPool() {
 
   const pg = (await import("pg")) as PgModule;
   pool = new pg.Pool({
+    allowExitOnIdle: true,
+    connectionTimeoutMillis: 10_000,
     connectionString: config.supabaseDatabaseUrl,
-    max: 8,
-    ssl: { rejectUnauthorized: true },
+    idleTimeoutMillis: 10_000,
+    max: 4,
+    // Supabase's Transaction Pooler is the right fit for Vercel/serverless.
+    // It requires SSL, but local CA verification is not available by default.
+    ssl: { rejectUnauthorized: false },
   });
 
   return pool;
