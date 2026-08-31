@@ -92,7 +92,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
 
   return (
     <div className="due-depth-card due-reveal overflow-hidden rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--surface)] shadow-2xl shadow-black/10">
-      <div className="bg-[color:var(--obsidian)] p-5 sm:p-7">
+      <div className="due-result-header bg-[color:var(--obsidian)] p-5 sm:p-7">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm font-medium text-[color:var(--gold-soft)]">
@@ -113,7 +113,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
       </div>
 
       <div className="p-5 sm:p-7">
-        <div className="due-depth-card rounded-[1.25rem] border border-[#d9c6a5] bg-[#f7efe2] p-5">
+        <div className="due-result-expiry due-depth-card rounded-[1.25rem] border border-[#d9c6a5] bg-[#f7efe2] p-5">
           <div className="flex items-center gap-3 text-sm font-semibold text-[color:var(--muted)]">
             <CalendarClock
               aria-hidden="true"
@@ -132,7 +132,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
           )}
         </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
+        <div className="due-result-details mt-4 grid gap-3 md:grid-cols-3">
           {resultRows.map((row) => (
             <div
               className="rounded-2xl border border-[#e4d3b8] bg-[color:var(--surface-soft)] px-4 py-3"
@@ -149,7 +149,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
         </div>
 
         {result.detectedInformation.length > 0 && (
-          <div className="mt-6 rounded-2xl bg-[rgba(239,215,157,0.36)] p-4">
+          <div className="due-result-details mt-6 rounded-2xl bg-[rgba(239,215,157,0.36)] p-4">
             <p className="text-sm font-semibold text-[#5b421d]">
               Detected information
             </p>
@@ -169,7 +169,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
           </div>
         )}
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="due-result-actions mt-8 flex flex-col gap-3 sm:flex-row">
           {isExtracted && (
             <>
               {trackState === "saved" ? (

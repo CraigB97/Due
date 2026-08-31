@@ -136,7 +136,7 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
 
         <div
           aria-label="Choose source type"
-          className="grid grid-cols-3 gap-1 rounded-2xl border border-[#e9e1d4] bg-[#f8f3eb] p-1 sm:rounded-full sm:gap-2"
+          className="due-source-switch grid grid-cols-3 gap-1 rounded-2xl border border-[#e9e1d4] bg-[#f8f3eb] p-1 sm:rounded-full sm:gap-2"
         >
           {modes.map((item) => {
             const Icon = item.icon;
@@ -146,7 +146,7 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
               <button
                 aria-label={item.label}
                 aria-pressed={isActive}
-                className={`due-tactile inline-flex h-10 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] ${
+                className={`due-source-tab due-tactile inline-flex h-10 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] ${
                   isActive
                     ? "bg-[color:var(--surface)] text-[color:var(--accent-strong)] shadow-sm shadow-black/[0.04]"
                     : "text-[color:var(--muted)] hover:bg-[color:var(--surface-soft)] hover:text-[#161513]"
@@ -167,7 +167,7 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="due-mode-panel mt-6" key={mode}>
         {mode === "upload" && (
           <label className="due-depth-card group flex min-h-60 cursor-pointer flex-col items-center justify-center rounded-[1.25rem] border border-dashed border-[#d8cec0] bg-[color:var(--surface-soft)] px-5 py-8 text-center transition duration-200 hover:border-[color:var(--accent)] hover:bg-[color:var(--surface)] hover:shadow-lg hover:shadow-black/5">
             <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[color:var(--surface)] text-[color:var(--accent)] shadow-sm shadow-black/[0.04] transition group-hover:scale-105">

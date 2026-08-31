@@ -71,22 +71,26 @@ export function ExpiryExperience() {
           <h2 className="mt-3 text-4xl font-semibold leading-tight text-[color:var(--obsidian)] sm:text-5xl">
             Hand Due the source. Review the important date.
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-[color:var(--muted)] sm:text-lg">
+          <p className="mt-5 max-w-3xl text-base leading-7 text-[color:var(--obsidian)]/68 sm:text-lg">
             Provide text, a certificate file, or a public HTTPS URL. Due will
             look for the date that matters and show you what it found.
           </p>
         </div>
-        <p className="max-w-sm text-sm leading-6 text-[color:var(--ink-soft)]/70 lg:justify-self-end">
+        <p className="max-w-sm text-sm leading-6 text-[color:var(--obsidian)]/64 lg:justify-self-end">
           This is the handoff: Due reads the source, surfaces the date, and lets
           you decide what it remembers.
         </p>
       </div>
 
-      {stage === "input" && <ExpiryInput onSubmit={handleSubmit} />}
-      {stage === "processing" && <ProcessingState mode={processingMode} />}
-      {stage === "result" && result && (
-        <ExtractionResult result={result} onReset={handleReset} />
-      )}
+      <div className="due-stage-shell" aria-live="polite">
+        <div className="due-stage-transition" key={stage}>
+          {stage === "input" && <ExpiryInput onSubmit={handleSubmit} />}
+          {stage === "processing" && <ProcessingState mode={processingMode} />}
+          {stage === "result" && result && (
+            <ExtractionResult result={result} onReset={handleReset} />
+          )}
+        </div>
+      </div>
     </section>
   );
 }

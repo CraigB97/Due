@@ -20,7 +20,7 @@ export function LandingHeader() {
           className="due-nav-link text-sm font-semibold text-white/60 transition hover:text-[color:var(--gold-soft)]"
           href="/dashboard"
         >
-          Vault
+          Sign in
         </Link>
       </nav>
     </header>

@@ -19,6 +19,8 @@
   --surface: #fff9ef;
   --surface-soft: #efe5d5;
   --danger-soft: #fff2df;
+  --due-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --due-ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 * {
@@ -120,12 +122,52 @@ select {
   }
 }
 
+@keyframes due-settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes due-stage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes due-mode-switch {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .due-reveal {
-  animation: due-reveal 420ms ease-out both;
+  animation: due-reveal 420ms var(--due-ease-soft) both;
 }
 
 .due-page-enter {
-  animation: due-page-enter 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: due-page-enter 520ms var(--due-ease-soft) both;
 }
 
 .due-delay-1 {
@@ -138,6 +180,34 @@ select {
 
 .due-delay-3 {
   animation-delay: 250ms;
+}
+
+.due-hero-kicker,
+.due-hero-title,
+.due-hero-copy,
+.due-hero-cta,
+.due-hero-proof {
+  animation: due-settle-in 760ms var(--due-ease) both;
+}
+
+.due-hero-kicker {
+  animation-delay: 90ms;
+}
+
+.due-hero-title {
+  animation-delay: 150ms;
+}
+
+.due-hero-copy {
+  animation-delay: 240ms;
+}
+
+.due-hero-cta {
+  animation-delay: 340ms;
+}
+
+.due-hero-proof {
+  animation-delay: 450ms;
 }
 
 .due-continuous-environment {
@@ -260,9 +330,9 @@ select {
 
 .due-luxury-lift {
   transition:
-    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 260ms var(--due-ease-soft),
+    box-shadow 260ms var(--due-ease-soft),
+    border-color 260ms var(--due-ease-soft),
     background-color 260ms ease,
     color 260ms ease;
   will-change: transform;
@@ -277,8 +347,8 @@ select {
   overflow: hidden;
   transform: translateY(0);
   transition:
-    transform 210ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 210ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 210ms var(--due-ease-soft),
+    box-shadow 210ms var(--due-ease-soft),
     background-color 210ms ease,
     border-color 210ms ease,
     color 210ms ease;
@@ -306,7 +376,7 @@ select {
 
 .due-tactile:hover::after {
   opacity: 1;
-  animation: due-gold-sheen 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: due-gold-sheen 900ms var(--due-ease-soft);
 }
 
 .due-tactile:active {
@@ -340,7 +410,7 @@ select {
   transform-origin: center;
   transition:
     opacity 220ms ease,
-    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform 220ms var(--due-ease-soft);
 }
 
 .due-nav-link:hover::after,
@@ -354,7 +424,7 @@ select {
   overflow: hidden;
   transform-style: preserve-3d;
   perspective: 1100px;
-  animation: due-hero-card-enter 760ms cubic-bezier(0.2, 0.8, 0.2, 1) 160ms both;
+  animation: due-hero-card-enter 900ms var(--due-ease) 260ms both;
 }
 
 .due-hero-object:hover {
@@ -366,6 +436,7 @@ select {
   content: "";
   position: absolute;
   inset: 0.7rem;
+  z-index: 0;
   pointer-events: none;
   border-radius: 1.55rem;
   background: linear-gradient(
@@ -379,10 +450,27 @@ select {
   transform: translateZ(26px);
 }
 
+.due-hero-object::after {
+  content: "";
+  position: absolute;
+  inset: -18% -10% auto;
+  z-index: 0;
+  height: 42%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 249, 239, 0.28),
+    rgba(234, 216, 173, 0.13) 42%,
+    transparent 72%
+  );
+  opacity: 0.72;
+  transform: translateZ(44px);
+}
+
 .due-depth-card {
   transition:
-    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 280ms var(--due-ease-soft),
+    box-shadow 280ms var(--due-ease-soft),
     border-color 280ms ease;
   transform-style: preserve-3d;
 }
@@ -413,6 +501,68 @@ select {
 .due-workspace > * {
   position: relative;
   z-index: 1;
+}
+
+.due-story-stage {
+  position: relative;
+  z-index: 1;
+}
+
+.due-product-flow {
+  perspective: 1400px;
+}
+
+.due-flow-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 300ms var(--due-ease-soft),
+    border-color 300ms ease,
+    box-shadow 300ms var(--due-ease-soft),
+    background-color 300ms ease;
+}
+
+.due-flow-card:hover {
+  transform: translateY(-5px) rotateX(1deg);
+  border-color: rgba(234, 216, 173, 0.58);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+}
+
+.due-stage-shell {
+  position: relative;
+  perspective: 1400px;
+}
+
+.due-stage-transition {
+  animation: due-stage-rise 520ms var(--due-ease) both;
+  transform-origin: 50% 0%;
+}
+
+.due-mode-panel {
+  animation: due-mode-switch 240ms var(--due-ease-soft) both;
+}
+
+.due-source-switch {
+  box-shadow: inset 0 1px 0 rgba(255, 249, 239, 0.72);
+}
+
+.due-source-tab {
+  min-width: 2.75rem;
+}
+
+.due-result-header {
+  animation: due-reveal 360ms var(--due-ease-soft) both;
+}
+
+.due-result-expiry {
+  animation: due-stage-rise 560ms var(--due-ease) 80ms both;
+}
+
+.due-result-details {
+  animation: due-reveal 420ms var(--due-ease-soft) 180ms both;
+}
+
+.due-result-actions {
+  animation: due-reveal 420ms var(--due-ease-soft) 280ms both;
 }
 
 .due-footer-room {
@@ -451,7 +601,16 @@ select {
   .due-scroll-depth {
     animation: due-page-enter linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 32%;
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+@media (hover: none) {
+  .due-hero-object:hover,
+  .due-flow-card:hover,
+  .due-depth-card:hover,
+  .due-luxury-lift:hover {
+    transform: none;
   }
 }
 
@@ -472,8 +631,27 @@ select {
   .due-hero-object:hover,
   .due-depth-card:hover,
   .due-luxury-lift:hover,
+  .due-flow-card:hover,
   .due-tactile:hover,
   .due-tactile:active {
     transform: none;
+  }
+
+  .due-scroll-depth,
+  .due-hero-kicker,
+  .due-hero-title,
+  .due-hero-copy,
+  .due-hero-cta,
+  .due-hero-proof,
+  .due-stage-transition,
+  .due-mode-panel,
+  .due-result-header,
+  .due-result-expiry,
+  .due-result-details,
+  .due-result-actions {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
