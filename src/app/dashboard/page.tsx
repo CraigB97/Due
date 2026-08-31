@@ -119,7 +119,7 @@ function EmptyDashboard() {
         the calm place where your important dates are watched.
       </p>
       <Link
-        className="due-tactile mt-6 inline-flex h-12 items-center justify-center rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)]"
+        className="due-tactile mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] sm:w-auto"
         href="/#check-expiry"
       >
         Protect your first expiry
@@ -138,10 +138,12 @@ function formatSchedule(item: ExpiryItemWithReminder) {
 
 function ExpiryCard({ item }: { item: ExpiryItemWithReminder }) {
   const state = urgencyState(item);
-  const lastSentLabel =
+  const lastReminderLabel =
     item.lastReminderSentAt && item.lastReminderStatus
-      ? `${formatReminderType(item.lastReminderStatus)} sent ${formatDate(item.lastReminderSentAt)}`
-      : "No reminders sent yet";
+      ? `${formatReminderType(item.lastReminderStatus)} sent ${formatDate(
+          item.lastReminderSentAt,
+        )}`
+      : "No reminders sent";
   const nextReminderLabel = item.nextReminderDate
     ? formatDate(item.nextReminderDate)
     : "No pending reminder";
@@ -163,6 +165,11 @@ function ExpiryCard({ item }: { item: ExpiryItemWithReminder }) {
     urgent: "bg-[#201914] text-white",
     expired: "bg-[#efe5d5] text-[color:var(--obsidian)]",
   }[state];
+  const detailItems = [
+    { label: "Next reminder", value: nextReminderLabel },
+    { label: "Source", value: sourceLabel },
+    { label: "Confidence", value: `${item.confidence}%` },
+  ];
 
   return (
     <article
@@ -177,8 +184,8 @@ function ExpiryCard({ item }: { item: ExpiryItemWithReminder }) {
           <h2 className="mt-3 text-2xl font-semibold leading-tight text-[color:var(--obsidian)] sm:text-3xl">
             {item.assetName}
           </h2>
-          <p className="mt-2 text-sm font-medium text-[color:var(--muted)]">
-            {sourceLabel} · {item.sourceDetails}
+          <p className="mt-2 max-w-2xl break-words text-sm font-medium leading-6 text-[color:var(--muted)]">
+            {item.assetType} · {item.sourceDetails}
           </p>
         </div>
         <div
@@ -192,66 +199,50 @@ function ExpiryCard({ item }: { item: ExpiryItemWithReminder }) {
       </div>
 
       <div className="mt-7 rounded-[1.25rem] border border-[#e4d3b8] bg-[#f7efe2] p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--muted)]">
-          Expires
-        </p>
-        <p className="mt-3 break-words text-4xl font-semibold leading-none tracking-normal text-[color:var(--obsidian)] sm:text-5xl">
-          {formatDate(item.expiryDate)}
-        </p>
-      </div>
-
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3">
-          <p className="text-xs font-medium text-[color:var(--muted)]">
-            Urgency
-          </p>
-          <p className="mt-1 text-sm font-semibold text-[#161513]">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--muted)]">
+              Expires
+            </p>
+            <p className="mt-3 break-words text-4xl font-semibold leading-none tracking-normal text-[color:var(--obsidian)] sm:text-5xl">
+              {formatDate(item.expiryDate)}
+            </p>
+          </div>
+          <span className="inline-flex w-fit rounded-full border border-[color:var(--gold)]/24 bg-[color:var(--gold)]/12 px-3 py-1.5 text-sm font-semibold text-[color:var(--accent-strong)]">
             {urgencyLabel(item)}
-          </p>
-        </div>
-        <div className="rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3">
-          <p className="text-xs font-medium text-[color:var(--muted)]">
-            Next reminder
-          </p>
-          <p className="mt-1 text-sm font-semibold text-[#161513]">
-            {nextReminderLabel}
-          </p>
-        </div>
-        <div className="rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3">
-          <p className="text-xs font-medium text-[color:var(--muted)]">
-            Status
-          </p>
-          <p className="mt-1 text-sm font-semibold text-[#161513]">
-            {protectionStatus(item)}
-          </p>
+          </span>
         </div>
       </div>
 
-      <div className="mt-4 grid gap-3 md:grid-cols-[1fr_0.8fr_0.7fr]">
-        <div className="rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3">
-          <p className="text-xs font-medium text-[color:var(--muted)]">
-            Reminder schedule
-          </p>
-          <p className="mt-1 text-sm font-semibold text-[#161513]">
+      <div className="mt-4 grid gap-3 md:grid-cols-3">
+        {detailItems.map((detail) => (
+          <div
+            className="min-w-0 rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3"
+            key={detail.label}
+          >
+            <p className="text-xs font-medium text-[color:var(--muted)]">
+              {detail.label}
+            </p>
+            <p className="mt-1 break-words text-sm font-semibold leading-6 text-[#161513]">
+              {detail.value}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 flex flex-col gap-2 border-t border-[#e4d3b8] pt-4 text-sm leading-6 text-[color:var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          Reminder schedule:{" "}
+          <span className="font-semibold text-[#161513]">
             {formatSchedule(item)}
-          </p>
-        </div>
-        <div className="rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3">
-          <p className="text-xs font-medium text-[color:var(--muted)]">
-            Confidence
-          </p>
-          <p className="mt-1 text-sm font-semibold text-[#161513]">
-            {item.confidence}%
-          </p>
-        </div>
-        <div className="rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3">
-          <p className="text-xs font-medium text-[color:var(--muted)]">
-            Last reminder
-          </p>
-          <p className="mt-1 text-sm font-semibold text-[#161513]">
-            {lastSentLabel}
-          </p>
-        </div>
+          </span>
+        </p>
+        <p>
+          <span className="font-semibold text-[#161513]">
+            {protectionStatus(item)}
+          </span>{" "}
+          · {lastReminderLabel}
+        </p>
       </div>
     </article>
   );
@@ -311,7 +302,7 @@ function PlanStatusCard({
           </p>
         </div>
         <Link
-          className="due-tactile inline-flex h-11 w-fit items-center justify-center gap-2 rounded-full bg-[color:var(--gold)] px-5 text-sm font-semibold text-[color:var(--obsidian)] hover:bg-[color:var(--gold-soft)]"
+          className="due-tactile inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--gold)] px-5 text-sm font-semibold text-[color:var(--obsidian)] hover:bg-[color:var(--gold-soft)] sm:w-fit"
           href="/pricing"
         >
           Upgrade · {pricingConfig.pro.price} {pricingConfig.pro.interval}
@@ -347,7 +338,7 @@ export default async function DashboardPage({
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
             Back to Due
           </Link>
-          <section className="due-auth-card due-depth-card rounded-[1.75rem] border border-[color:var(--gold)]/20 bg-[color:var(--surface)] p-6 text-center shadow-2xl shadow-black/28 sm:p-8">
+          <section className="due-auth-card due-depth-card w-full max-w-[calc(100vw-2.5rem)] rounded-[1.75rem] border border-[color:var(--gold)]/20 bg-[color:var(--surface)] p-6 text-center shadow-2xl shadow-black/28 sm:max-w-none sm:p-8">
             <div className="flex flex-col items-center">
               <DueLogo
                 className="h-20 w-20 rounded-[1.55rem] sm:h-24 sm:w-24"
@@ -356,7 +347,7 @@ export default async function DashboardPage({
               <p className="mt-6 text-sm font-semibold text-[color:var(--accent-strong)]">
                 Due Vault
               </p>
-              <h1 className="mt-3 text-3xl font-semibold leading-tight text-[color:var(--obsidian)]">
+              <h1 className="mt-3 text-2xl font-semibold leading-tight text-[color:var(--obsidian)] sm:text-3xl">
                 Sign in to open your Due Vault.
               </h1>
               <p className="mt-3 max-w-sm text-sm leading-6 text-[color:var(--muted)]">
@@ -365,7 +356,11 @@ export default async function DashboardPage({
               </p>
             </div>
             {authMessage && (
-              <p className="mt-6 rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3 text-sm font-medium text-[color:var(--muted)]">
+              <p
+                aria-live="polite"
+                className="mt-6 rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3 text-sm font-medium text-[color:var(--muted)]"
+                role="status"
+              >
                 {authMessage}
               </p>
             )}
@@ -447,7 +442,11 @@ export default async function DashboardPage({
               </div>
             </div>
             {authMessage && (
-              <p className="mt-6 inline-flex rounded-full border border-[color:var(--gold)]/24 bg-white/8 px-4 py-2 text-sm font-semibold text-[color:var(--gold-soft)]">
+              <p
+                aria-live="polite"
+                className="mt-6 inline-flex rounded-full border border-[color:var(--gold)]/24 bg-white/8 px-4 py-2 text-sm font-semibold text-[color:var(--gold-soft)]"
+                role="status"
+              >
                 {authMessage}
               </p>
             )}

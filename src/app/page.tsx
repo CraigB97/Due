@@ -53,12 +53,12 @@ function DueProtectionCard() {
           </div>
         </div>
 
-        <div className="mt-6 flex items-center gap-3 rounded-2xl bg-[color:var(--obsidian)] px-4 py-3 text-white shadow-lg shadow-black/10">
+        <div className="mt-6 flex min-w-0 items-start gap-3 rounded-2xl bg-[color:var(--obsidian)] px-4 py-3 text-white shadow-lg shadow-black/10 sm:items-center">
           <CalendarClock
             aria-hidden="true"
-            className="h-4 w-4 text-[color:var(--gold-soft)]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold-soft)] sm:mt-0"
           />
-          <p className="text-sm font-semibold">
+          <p className="min-w-0 text-sm font-semibold leading-5">
             When something matters, Due remembers.
           </p>
         </div>
@@ -148,15 +148,15 @@ export default function Home() {
             when it matters, let Due remember it for you.
           </p>
 
-          <div className="mt-10 flex w-full max-w-xl flex-col gap-4 sm:max-w-2xl sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-10 flex w-full max-w-full flex-col gap-4 sm:max-w-2xl sm:flex-row sm:items-center sm:gap-6">
             <a
-              className="due-tactile inline-flex h-12 w-full min-w-[11.75rem] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--gold)] px-7 text-sm font-semibold text-[color:var(--obsidian)] shadow-lg shadow-black/20 hover:bg-[color:var(--gold-soft)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.22)] sm:w-auto"
+              className="due-tactile inline-flex h-12 w-full max-w-full min-w-0 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--gold)] px-7 text-sm font-semibold text-[color:var(--obsidian)] shadow-lg shadow-black/20 hover:bg-[color:var(--gold-soft)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.22)] sm:w-auto sm:min-w-[11.75rem]"
               href="#check-expiry"
             >
               Check an expiry
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </a>
-            <p className="max-w-md text-sm leading-6 text-white/58">
+            <p className="min-w-0 max-w-md text-sm leading-6 text-white/58">
               The moment Due has it, you can stop carrying it in your head.
             </p>
           </div>

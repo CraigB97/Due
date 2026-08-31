@@ -174,7 +174,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
             <>
               {trackState === "saved" ? (
                 <Link
-                  className="due-tactile inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)]"
+                  className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)] sm:w-auto"
                   href="/dashboard"
                 >
                   <Check aria-hidden="true" className="h-4 w-4" />
@@ -182,7 +182,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
                 </Link>
               ) : (
                 <button
-                  className="due-tactile inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                   disabled={isPending}
                   onClick={handleTrack}
                   type="button"
@@ -192,7 +192,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
                 </button>
               )}
               <button
-                className="due-tactile inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[color:var(--line)] bg-[color:var(--surface-soft)] px-6 text-sm font-semibold text-[#161513] hover:border-[#d2bf9f] hover:bg-[#f7eddf] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)]"
+                className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[color:var(--line)] bg-[color:var(--surface-soft)] px-6 text-sm font-semibold text-[#161513] hover:border-[#d2bf9f] hover:bg-[#f7eddf] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] sm:w-auto"
                 type="button"
               >
                 <CalendarPlus aria-hidden="true" className="h-4 w-4" />
@@ -201,7 +201,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
             </>
           )}
           <button
-            className="due-tactile inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-[color:var(--muted)] hover:text-[#161513] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)]"
+            className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-[color:var(--muted)] hover:text-[#161513] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] sm:w-auto"
             onClick={onReset}
             type="button"
           >
@@ -211,7 +211,15 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
         </div>
 
         {trackMessage && (
-          <div className="mt-5 rounded-2xl border border-[#d9c6a5] bg-[#f7efe2] p-4">
+          <div
+            aria-live="polite"
+            className={`mt-5 rounded-2xl border p-4 ${
+              trackState === "error"
+                ? "border-[#d8a06e] bg-[#fff2df]"
+                : "border-[#d9c6a5] bg-[#f7efe2]"
+            }`}
+            role={trackState === "error" ? "alert" : "status"}
+          >
             <p className="text-sm font-semibold text-[#161513]">
               {trackMessage}
             </p>

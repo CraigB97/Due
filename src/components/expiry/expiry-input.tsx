@@ -76,7 +76,7 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
 
     if (mode === "upload") {
       if (!file) {
-        setError("Add a PDF, image, or certificate file to check.");
+        setError("Add a PDF, image, or certificate file for Due to check.");
         return;
       }
 
@@ -134,13 +134,17 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-1 rounded-2xl border border-[#e9e1d4] bg-[#f8f3eb] p-1 sm:rounded-full sm:gap-2">
+        <div
+          aria-label="Choose source type"
+          className="grid grid-cols-3 gap-1 rounded-2xl border border-[#e9e1d4] bg-[#f8f3eb] p-1 sm:rounded-full sm:gap-2"
+        >
           {modes.map((item) => {
             const Icon = item.icon;
             const isActive = mode === item.value;
 
             return (
               <button
+                aria-label={item.label}
                 aria-pressed={isActive}
                 className={`due-tactile inline-flex h-10 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] ${
                   isActive
@@ -152,6 +156,7 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
                   setMode(item.value);
                   setError("");
                 }}
+                title={item.label}
                 type="button"
               >
                 <Icon aria-hidden="true" className="h-4 w-4" />
@@ -176,7 +181,7 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
               will arrive in a later phase.
             </span>
             <input
-              accept=".pdf,image/*,.crt,.cer,.pem,.p12,.pfx"
+              accept=".pdf,image/*,.crt,.cer,.pem"
               className="sr-only"
               onChange={handleFileChange}
               type="file"
@@ -211,14 +216,17 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
       </div>
 
       {error && (
-        <p className="mt-4 rounded-2xl bg-[#fff2df] px-4 py-3 text-sm font-medium text-[#7a4115]">
+        <p
+          className="mt-4 rounded-2xl bg-[#fff2df] px-4 py-3 text-sm font-medium text-[#7a4115]"
+          role="alert"
+        >
           {error}
         </p>
       )}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
-          className="due-tactile inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)]"
+          className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)] sm:w-auto"
           type="submit"
         >
           Understand expiry

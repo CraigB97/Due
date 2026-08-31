@@ -15,8 +15,8 @@ export default function ContactPage() {
         at the support address configured for the production deployment.
       </p>
       <p>
-        Before launch, replace this placeholder with a monitored support email,
-        such as support@yourdomain.com.
+        Before launch, replace this placeholder with a monitored support email
+        for the verified Due domain.
       </p>
       <p>
         If you are reporting an issue, include what you were checking, the time

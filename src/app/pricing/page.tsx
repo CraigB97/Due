@@ -189,8 +189,8 @@ export default async function PricingPage({
                   : showCheckoutCancelled
                     ? "Checkout was cancelled."
                     : showBillingConfiguration
-                      ? "Stripe billing is not configured yet."
-                      : "Stripe checkout could not be started."}
+                      ? "Due Pro upgrades are not available in this beta yet."
+                      : "Due could not open the upgrade flow right now."}
               </p>
               <p className="mt-2 text-sm leading-6 text-white/58">
                 {showCheckoutSuccess
@@ -199,7 +199,7 @@ export default async function PricingPage({
                     : "Due Pro unlocks after Due receives Stripe's verified webhook."
                   : showCheckoutCancelled
                     ? "Your Free plan is unchanged."
-                    : "Check the Stripe environment variables before trying again."}
+                    : "You can keep checking expiries on Free while payment setup is deferred."}
               </p>
             </div>
           )}

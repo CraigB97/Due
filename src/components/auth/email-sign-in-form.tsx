@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState, useTransition } from "react";
+import { FormEvent, useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Mail } from "lucide-react";
 import { signInWithEmailAction } from "@/app/actions/auth";
@@ -15,8 +15,12 @@ export function EmailSignInForm({
   redirectTo,
 }: EmailSignInFormProps) {
   const router = useRouter();
+  const emailInputId = useId();
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [messageTone, setMessageTone] = useState<"success" | "error">(
+    "success",
+  );
   const [isPending, startTransition] = useTransition();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -27,10 +31,12 @@ export function EmailSignInForm({
       const result = await signInWithEmailAction(email);
 
       if (!result.ok) {
+        setMessageTone("error");
         setMessage(result.message);
         return;
       }
 
+      setMessageTone("success");
       setMessage(result.message);
 
       if (result.signedIn) {
@@ -50,15 +56,27 @@ export function EmailSignInForm({
         <span className="text-sm font-semibold text-[#161513]">Email</span>
         <input
           className="mt-2 h-12 w-full rounded-2xl border border-[#e4dccf] bg-[color:var(--surface-soft)] px-4 text-base text-[#161513] outline-none transition placeholder:text-[#9a958d] focus:border-[color:var(--accent)] focus:bg-[color:var(--surface)] focus:ring-4 focus:ring-[rgba(185,147,74,0.16)]"
+          autoComplete="email"
+          id={emailInputId}
+          inputMode="email"
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@example.com"
+          required
           type="email"
           value={email}
         />
       </label>
 
       {message && (
-        <p className="rounded-2xl bg-[color:var(--surface-soft)] px-4 py-3 text-sm font-medium text-[color:var(--muted)]">
+        <p
+          aria-live="polite"
+          className={`rounded-2xl px-4 py-3 text-sm font-medium ${
+            messageTone === "error"
+              ? "bg-[#fff2df] text-[#7a4115]"
+              : "bg-[color:var(--surface-soft)] text-[color:var(--muted)]"
+          }`}
+          role={messageTone === "error" ? "alert" : "status"}
+        >
           {message}
         </p>
       )}
