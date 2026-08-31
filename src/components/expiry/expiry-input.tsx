@@ -1,12 +1,15 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FileUp, Link2, Send, TextCursorInput } from "lucide-react";
 import type { ExpiryInputMode } from "./types";
 
 type ExpiryInputProps = {
   onSubmit: (formData: FormData) => void;
 };
+
+const dueEaseSoft = [0.2, 0.8, 0.2, 1] as const;
 
 const modes: Array<{
   value: ExpiryInputMode;
@@ -50,6 +53,7 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
   );
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
+  const shouldReduceMotion = useReducedMotion();
 
   const modeDescription = useMemo(() => {
     if (mode === "upload") {
@@ -167,53 +171,62 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
         </div>
       </div>
 
-      <div className="due-mode-panel mt-6" key={mode}>
-        {mode === "upload" && (
-          <label className="due-depth-card group flex min-h-60 cursor-pointer flex-col items-center justify-center rounded-[1.25rem] border border-dashed border-[#d8cec0] bg-[color:var(--surface-soft)] px-5 py-8 text-center transition duration-200 hover:border-[color:var(--accent)] hover:bg-[color:var(--surface)] hover:shadow-lg hover:shadow-black/5">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[color:var(--surface)] text-[color:var(--accent)] shadow-sm shadow-black/[0.04] transition group-hover:scale-105">
-              <FileUp aria-hidden="true" className="h-7 w-7" />
-            </span>
-            <span className="mt-4 text-base font-semibold text-[#161513]">
-              {file?.name || "Choose a PDF, image, or certificate"}
-            </span>
-            <span className="mt-2 text-sm leading-6 text-[color:var(--muted)]">
-              Certificates can be checked today. PDF and image understanding
-              will arrive in a later phase.
-            </span>
-            <input
-              accept=".pdf,image/*,.crt,.cer,.pem"
-              className="sr-only"
-              onChange={handleFileChange}
-              type="file"
-            />
-          </label>
-        )}
+      <AnimatePresence initial={false} mode="wait">
+        <motion.div
+          animate={{ opacity: 1, y: 0 }}
+          className="due-mode-panel mt-6"
+          exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+          key={mode}
+          transition={{ duration: 0.22, ease: dueEaseSoft }}
+        >
+          {mode === "upload" && (
+            <label className="due-depth-card group flex min-h-60 cursor-pointer flex-col items-center justify-center rounded-[1.25rem] border border-dashed border-[#d8cec0] bg-[color:var(--surface-soft)] px-5 py-8 text-center transition duration-200 hover:border-[color:var(--accent)] hover:bg-[color:var(--surface)] hover:shadow-lg hover:shadow-black/5">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[color:var(--surface)] text-[color:var(--accent)] shadow-sm shadow-black/[0.04] transition group-hover:scale-105">
+                <FileUp aria-hidden="true" className="h-7 w-7" />
+              </span>
+              <span className="mt-4 text-base font-semibold text-[#161513]">
+                {file?.name || "Choose a PDF, image, or certificate"}
+              </span>
+              <span className="mt-2 text-sm leading-6 text-[color:var(--muted)]">
+                Certificates can be checked today. PDF and image understanding
+                will arrive in a later phase.
+              </span>
+              <input
+                accept=".pdf,image/*,.crt,.cer,.pem"
+                className="sr-only"
+                onChange={handleFileChange}
+                type="file"
+              />
+            </label>
+          )}
 
-        {mode === "url" && (
-          <label className="block">
-            <span className="text-sm font-semibold text-[#161513]">URL</span>
-            <input
-              className="mt-3 h-14 w-full rounded-2xl border border-[#e4dccf] bg-[color:var(--surface-soft)] px-4 text-base text-[#161513] outline-none transition placeholder:text-[#9a958d] focus:border-[color:var(--accent)] focus:bg-[color:var(--surface)] focus:ring-4 focus:ring-[rgba(185,147,74,0.16)]"
-              onChange={(event) => setUrl(event.target.value)}
-              placeholder="example.com"
-              type="text"
-              value={url}
-            />
-          </label>
-        )}
+          {mode === "url" && (
+            <label className="block">
+              <span className="text-sm font-semibold text-[#161513]">URL</span>
+              <input
+                className="mt-3 h-14 w-full rounded-2xl border border-[#e4dccf] bg-[color:var(--surface-soft)] px-4 text-base text-[#161513] outline-none transition placeholder:text-[#9a958d] focus:border-[color:var(--accent)] focus:bg-[color:var(--surface)] focus:ring-4 focus:ring-[rgba(185,147,74,0.16)]"
+                onChange={(event) => setUrl(event.target.value)}
+                placeholder="example.com"
+                type="text"
+                value={url}
+              />
+            </label>
+          )}
 
-        {mode === "text" && (
-          <label className="block">
-            <span className="text-sm font-semibold text-[#161513]">Text</span>
-            <textarea
-              className="mt-3 min-h-44 w-full resize-none rounded-2xl border border-[#e4dccf] bg-[color:var(--surface-soft)] px-4 py-4 text-base leading-7 text-[#161513] outline-none transition placeholder:text-[#9a958d] focus:border-[color:var(--accent)] focus:bg-[color:var(--surface)] focus:ring-4 focus:ring-[rgba(185,147,74,0.16)]"
-              onChange={(event) => setText(event.target.value)}
-              placeholder="My AWS certification expires on 18 February 2027"
-              value={text}
-            />
-          </label>
-        )}
-      </div>
+          {mode === "text" && (
+            <label className="block">
+              <span className="text-sm font-semibold text-[#161513]">Text</span>
+              <textarea
+                className="mt-3 min-h-44 w-full resize-none rounded-2xl border border-[#e4dccf] bg-[color:var(--surface-soft)] px-4 py-4 text-base leading-7 text-[#161513] outline-none transition placeholder:text-[#9a958d] focus:border-[color:var(--accent)] focus:bg-[color:var(--surface)] focus:ring-4 focus:ring-[rgba(185,147,74,0.16)]"
+                onChange={(event) => setText(event.target.value)}
+                placeholder="My AWS certification expires on 18 February 2027"
+                value={text}
+              />
+            </label>
+          )}
+        </motion.div>
+      </AnimatePresence>
 
       {error && (
         <p

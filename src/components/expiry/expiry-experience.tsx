@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { extractExpiryAction } from "@/app/actions/extract-expiry";
 import { ExpiryInput } from "./expiry-input";
 import { ExtractionResult } from "./extraction-result";
@@ -10,6 +11,8 @@ import type { ExpiryInputMode } from "./types";
 
 type Stage = "input" | "processing" | "result";
 
+const dueEase = [0.19, 1, 0.22, 1] as const;
+
 function wait(milliseconds: number) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
@@ -18,6 +21,7 @@ export function ExpiryExperience() {
   const [stage, setStage] = useState<Stage>("input");
   const [processingMode, setProcessingMode] = useState<ExpiryInputMode>("text");
   const [result, setResult] = useState<ExtractionResultModel | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   async function handleSubmit(formData: FormData) {
     setResult(null);
@@ -83,13 +87,33 @@ export function ExpiryExperience() {
       </div>
 
       <div className="due-stage-shell" aria-live="polite">
-        <div className="due-stage-transition" key={stage}>
-          {stage === "input" && <ExpiryInput onSubmit={handleSubmit} />}
-          {stage === "processing" && <ProcessingState mode={processingMode} />}
-          {stage === "result" && result && (
-            <ExtractionResult result={result} onReset={handleReset} />
-          )}
-        </div>
+        <AnimatePresence initial={false} mode="wait">
+          <motion.div
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            className="due-stage-transition"
+            exit={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { opacity: 0, y: -10, scale: 0.992, filter: "blur(2px)" }
+            }
+            initial={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { opacity: 0, y: 18, scale: 0.985, filter: "blur(3px)" }
+            }
+            key={stage}
+            layout
+            transition={{ duration: 0.36, ease: dueEase }}
+          >
+            {stage === "input" && <ExpiryInput onSubmit={handleSubmit} />}
+            {stage === "processing" && (
+              <ProcessingState mode={processingMode} />
+            )}
+            {stage === "result" && result && (
+              <ExtractionResult result={result} onReset={handleReset} />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
