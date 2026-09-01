@@ -69,18 +69,18 @@ export function ExpiryExperience() {
     >
       <div className="relative mb-12 grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(18rem,0.45fr)] lg:items-end">
         <div className="max-w-4xl">
-          <p className="text-sm font-semibold text-[color:var(--accent-strong)]">
+          <p className="text-sm font-semibold text-[color:var(--gold-soft)]">
             Capture
           </p>
-          <h2 className="mt-3 text-4xl font-semibold leading-tight text-[color:var(--obsidian)] sm:text-5xl">
+          <h2 className="mt-3 text-4xl font-semibold leading-tight text-[color:var(--surface)] sm:text-5xl">
             Hand Due the source. Review the important date.
           </h2>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-[color:var(--obsidian)]/68 sm:text-lg">
+          <p className="mt-5 max-w-3xl text-base leading-7 text-white/64 sm:text-lg">
             Provide text, a certificate file, or a public HTTPS URL. Due will
             look for the date that matters and show you what it found.
           </p>
         </div>
-        <p className="max-w-sm text-sm leading-6 text-[color:var(--obsidian)]/64 lg:justify-self-end">
+        <p className="max-w-sm text-sm leading-6 text-white/58 lg:justify-self-end">
           This is the handoff: Due reads the source, surfaces the date, and lets
           you decide what it remembers.
         </p>

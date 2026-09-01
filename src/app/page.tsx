@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageVisit } from "@/components/analytics/page-visit";
+import { DueEnvironment } from "@/components/brand/due-environment";
 import { DueLogoLink } from "@/components/brand/due-logo";
 import { ExpiryExperience } from "@/components/expiry/expiry-experience";
 import { LandingHeader } from "@/components/landing/header";
@@ -75,7 +76,10 @@ function SiteFooter() {
 
 export default function Home() {
   return (
-    <main className="due-continuous-environment due-page-enter min-h-screen overflow-hidden">
+    <DueEnvironment
+      className="due-page-enter min-h-screen overflow-hidden"
+      variant="home"
+    >
       <PageVisit name="landing_page_visit" />
       <LandingHeader />
       <LandingHero />
@@ -83,6 +87,6 @@ export default function Home() {
       <ProductProcess />
       <ExpiryExperience />
       <SiteFooter />
-    </main>
+    </DueEnvironment>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { DueEnvironment } from "@/components/brand/due-environment";
 import { DueLogoLink } from "@/components/brand/due-logo";
 
 export function LegalPage({
@@ -18,7 +19,10 @@ export function LegalPage({
   ];
 
   return (
-    <main className="due-vault-environment due-page-enter min-h-screen px-5 py-8 sm:px-8 lg:px-12">
+    <DueEnvironment
+      className="due-page-enter min-h-screen px-5 py-8 sm:px-8 lg:px-12"
+      variant="quiet"
+    >
       <div className="mx-auto max-w-4xl">
         <div className="flex items-center justify-between gap-4">
           <DueLogoLink logoClassName="h-12 w-12 rounded-[1.2rem] sm:h-14 sm:w-14" />
@@ -56,6 +60,6 @@ export function LegalPage({
           </nav>
         </div>
       </div>
-    </main>
+    </DueEnvironment>
   );
 }
