@@ -64,7 +64,7 @@ function PlanCard({
 
   return (
     <article
-      className={`due-pricing-card due-reveal flex h-full min-w-0 flex-col rounded-[1.75rem] border p-6 shadow-xl sm:p-8 lg:min-h-[34rem] ${
+      className={`due-pricing-card due-pricing-card-enter flex h-full min-w-0 flex-col rounded-[1.75rem] border p-6 shadow-xl sm:p-8 lg:min-h-[34rem] ${
         featured
           ? "due-pricing-card--featured due-delay-2 border-[color:var(--gold)]/55 bg-[color:var(--surface)] text-[color:var(--obsidian)] shadow-black/12"
           : "due-delay-1 border-[color:var(--line)] bg-[color:var(--surface)] shadow-black/5"

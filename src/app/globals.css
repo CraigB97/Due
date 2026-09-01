@@ -100,6 +100,16 @@ select {
   }
 }
 
+@keyframes due-card-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes due-hero-card-enter {
   from {
     opacity: 0;
@@ -170,6 +180,10 @@ select {
   animation: due-page-enter 520ms var(--due-ease-soft) both;
 }
 
+.due-pricing-card-enter {
+  animation: due-card-fade 420ms var(--due-ease-soft) both;
+}
+
 .due-delay-1 {
   animation-delay: 90ms;
 }
@@ -215,45 +229,46 @@ select {
   isolation: isolate;
   background:
     radial-gradient(
-      ellipse at 50% 10rem,
-      rgba(255, 249, 239, 0.045),
-      transparent 30rem
+      ellipse at 50% 9rem,
+      rgba(255, 249, 239, 0.055),
+      transparent 32rem
     ),
     radial-gradient(
-      ellipse at 50% 38rem,
-      rgba(184, 155, 98, 0.2),
-      transparent 34rem
-    ),
-    radial-gradient(
-      ellipse at 50% 122rem,
-      rgba(255, 249, 239, 0.4),
+      ellipse at 50% 42rem,
+      rgba(184, 155, 98, 0.22),
       transparent 38rem
     ),
     radial-gradient(
-      ellipse at 50% 140rem,
-      rgba(234, 216, 173, 0.26),
-      transparent 20rem
+      ellipse at 50% 86rem,
+      rgba(255, 249, 239, 0.28),
+      transparent 42rem
     ),
     radial-gradient(
-      ellipse at 50% 156rem,
-      rgba(17, 16, 13, 0.18),
-      transparent 36rem
+      ellipse at 50% 124rem,
+      rgba(255, 249, 239, 0.34),
+      transparent 42rem
+    ),
+    radial-gradient(
+      ellipse at 50% 148rem,
+      rgba(234, 216, 173, 0.22),
+      transparent 30rem
     ),
     linear-gradient(
       180deg,
       #11100d 0rem,
-      #11100d 34rem,
-      #171410 48rem,
-      #3c2f1d 62rem,
-      #a3844d 78rem,
-      #ead8ad 92rem,
-      #f4eee3 120rem,
-      #f4eee3 136rem,
-      #ead8ad 148rem,
-      #b59a62 158rem,
-      #6d6048 168rem,
-      #302d26 178rem,
-      #11100d 190rem,
+      #11100d 28rem,
+      #15130f 40rem,
+      #262016 54rem,
+      #5e4728 70rem,
+      #b99b62 86rem,
+      #e8d2a2 98rem,
+      #f4eee3 118rem,
+      #f4eee3 138rem,
+      #ead8ad 151rem,
+      #b59a62 164rem,
+      #5a4f3e 178rem,
+      #24221d 188rem,
+      #11100d 202rem,
       #11100d 100%
     );
 }
@@ -267,15 +282,20 @@ select {
   background:
     linear-gradient(
       90deg,
-      rgba(255, 249, 239, 0.035),
+      rgba(255, 249, 239, 0.045),
       transparent 28%,
       transparent 72%,
-      rgba(255, 249, 239, 0.025)
+      rgba(255, 249, 239, 0.035)
     ),
     radial-gradient(
-      ellipse at 50% 130rem,
-      rgba(17, 16, 13, 0.1),
-      transparent 42rem
+      ellipse at 50% 74rem,
+      rgba(17, 16, 13, 0.18),
+      transparent 50rem
+    ),
+    radial-gradient(
+      ellipse at 50% 154rem,
+      rgba(17, 16, 13, 0.16),
+      transparent 52rem
     );
 }
 
@@ -287,19 +307,19 @@ select {
 .due-hero-stage::before {
   content: "";
   position: absolute;
-  inset: -8rem -10% 0;
+  inset: -10rem -12% -12rem;
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse at 50% 24%,
-      rgba(255, 249, 239, 0.055),
-      transparent 20rem
+      ellipse at 50% 20%,
+      rgba(255, 249, 239, 0.062),
+      transparent 22rem
     ),
     radial-gradient(
-      ellipse at 50% 72%,
-      rgba(184, 155, 98, 0.26),
-      rgba(184, 155, 98, 0.08) 34%,
-      transparent 64%
+      ellipse at 50% 78%,
+      rgba(184, 155, 98, 0.28),
+      rgba(184, 155, 98, 0.1) 36%,
+      transparent 68%
     ),
     linear-gradient(
       116deg,
@@ -308,6 +328,7 @@ select {
       transparent 56%
     );
   opacity: 0.95;
+  mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
 }
 
 .due-hero-stage::after {
@@ -524,21 +545,23 @@ select {
 
 .due-product-reveal {
   position: relative;
-  min-height: 70vh;
+  min-height: 66vh;
 }
 
 .due-product-reveal::before {
   content: "";
   position: absolute;
-  inset: 8% 0 auto;
-  height: 34rem;
+  inset: -10% 0 auto;
+  height: 44rem;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse at 72% 48%,
-    rgba(234, 216, 173, 0.25),
-    rgba(184, 155, 98, 0.1) 42%,
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      ellipse at 74% 44%,
+      rgba(234, 216, 173, 0.28),
+      rgba(184, 155, 98, 0.12) 42%,
+      transparent 72%
+    ),
+    radial-gradient(ellipse at 20% 18%, rgba(17, 16, 13, 0.08), transparent 48%);
 }
 
 .due-product-reveal > * {
@@ -547,7 +570,9 @@ select {
 }
 
 .due-showcase-object {
+  perspective: 1200px;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .due-showcase-object::before {
@@ -568,7 +593,20 @@ select {
 }
 
 .due-protected-object {
-  min-height: 28rem;
+  min-height: 29rem;
+}
+
+.due-expiry-spotlight {
+  background:
+    radial-gradient(
+      ellipse at 42% 18%,
+      rgba(255, 249, 239, 0.72),
+      transparent 56%
+    ),
+    linear-gradient(180deg, rgba(239, 229, 213, 0.6), rgba(239, 229, 213, 0.28));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 249, 239, 0.62),
+    0 16px 40px rgba(80, 62, 32, 0.08);
 }
 
 .due-depth-card {
@@ -665,24 +703,12 @@ select {
 }
 
 .due-process-track::before {
-  content: "";
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  top: 1.95rem;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(234, 216, 173, 0.16),
-    rgba(234, 216, 173, 0.48),
-    rgba(234, 216, 173, 0.16)
-  );
+  content: none;
 }
 
 .due-process-stage {
   position: relative;
-  min-height: 11rem;
+  min-height: 0;
   transition:
     border-color 260ms var(--due-ease-soft),
     background-color 260ms ease,
@@ -696,24 +722,16 @@ select {
   box-shadow: inset 0 1px 0 rgba(255, 249, 239, 0.08);
 }
 
-.due-process-dot {
-  display: block;
-  width: 0.72rem;
-  height: 0.72rem;
-  margin-bottom: 1.25rem;
-  border: 1px solid rgba(234, 216, 173, 0.72);
-  border-radius: 999px;
-  background: #11100d;
-  box-shadow: 0 0 0 5px rgba(184, 155, 98, 0.08);
+.due-process-arrow {
   transition:
-    background-color 220ms ease,
-    box-shadow 220ms ease;
+    color 220ms ease,
+    transform 220ms var(--due-ease-soft);
 }
 
-.due-process-stage:hover .due-process-dot,
-.due-process-stage:focus-visible .due-process-dot {
-  background: var(--gold-soft);
-  box-shadow: 0 0 0 5px rgba(184, 155, 98, 0.16);
+.due-process-stage:hover .due-process-arrow,
+.due-process-stage:focus-visible .due-process-arrow {
+  color: rgba(234, 216, 173, 0.88);
+  transform: translateX(3px);
 }
 
 .due-stage-shell {
@@ -788,25 +806,60 @@ select {
   z-index: 1;
 }
 
-.due-pricing-card:hover,
 .due-pricing-card:focus-within {
-  transform: translateY(-6px) rotateX(0.7deg);
   border-color: rgba(184, 155, 98, 0.48);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.18);
 }
 
-.due-pricing-card:hover::before,
 .due-pricing-card:focus-within::before {
   opacity: 1;
   transform: translateX(0);
 }
 
-.due-pricing-card--featured:hover,
 .due-pricing-card--featured:focus-within {
   border-color: rgba(184, 155, 98, 0.72);
   box-shadow:
     0 32px 95px rgba(0, 0, 0, 0.2),
     inset 0 0 0 1px rgba(234, 216, 173, 0.18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .due-pricing-card:hover,
+  .due-pricing-card:focus-within {
+    transform: translateY(-9px) scale(1.012) rotateX(0.75deg);
+    border-color: rgba(184, 155, 98, 0.56);
+    box-shadow: 0 38px 105px rgba(0, 0, 0, 0.24);
+  }
+
+  .due-pricing-card:hover::before,
+  .due-pricing-card:focus-within::before {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .due-pricing-card--featured:hover,
+  .due-pricing-card--featured:focus-within {
+    transform: translateY(-10px) scale(1.014) rotateX(0.8deg);
+    border-color: rgba(184, 155, 98, 0.78);
+    box-shadow:
+      0 44px 120px rgba(0, 0, 0, 0.27),
+      inset 0 0 0 1px rgba(234, 216, 173, 0.22);
+  }
+
+  .due-pricing-card:hover a,
+  .due-pricing-card:hover button,
+  .due-pricing-card:focus-within a,
+  .due-pricing-card:focus-within button {
+    border-color: rgba(184, 155, 98, 0.56);
+    box-shadow: 0 12px 30px rgba(17, 16, 13, 0.12);
+  }
+
+  .due-pricing-card--featured:hover button,
+  .due-pricing-card--featured:focus-within button {
+    box-shadow:
+      0 16px 34px rgba(17, 16, 13, 0.2),
+      inset 0 1px 0 rgba(255, 249, 239, 0.08);
+  }
 }
 
 .due-footer-room {
@@ -904,30 +957,7 @@ select {
 }
 
 @media (max-width: 1023px) {
-  .due-process-track::before {
-    left: 1.35rem;
-    right: auto;
-    top: 1.5rem;
-    bottom: 1.5rem;
-    width: 1px;
-    height: auto;
-    background: linear-gradient(
-      180deg,
-      rgba(234, 216, 173, 0.16),
-      rgba(234, 216, 173, 0.48),
-      rgba(234, 216, 173, 0.16)
-    );
-  }
-
   .due-process-stage {
-    min-height: auto;
-    padding-left: 3rem;
-  }
-
-  .due-process-dot {
-    position: absolute;
-    left: 1rem;
-    top: 1.25rem;
-    margin-bottom: 0;
+    padding-left: 1rem;
   }
 }
