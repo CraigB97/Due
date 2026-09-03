@@ -738,6 +738,7 @@ select {
 
 .due-story-step {
   position: relative;
+  min-height: 5.25rem;
   overflow: hidden;
   transition:
     border-color 260ms var(--due-ease-soft),
@@ -787,7 +788,8 @@ select {
 
 .due-story-device {
   position: relative;
-  min-height: 31rem;
+  height: 42rem;
+  min-height: 42rem;
   overflow: hidden;
   border: 1px solid rgba(234, 216, 173, 0.32);
   border-radius: 2rem;
@@ -799,6 +801,13 @@ select {
     0 42px 120px rgba(0, 0, 0, 0.34),
     inset 0 1px 0 rgba(255, 249, 239, 0.08);
   transform-style: preserve-3d;
+}
+
+.due-story-state {
+  position: relative;
+  z-index: 1;
+  height: 40.5rem;
+  min-height: 40.5rem;
 }
 
 .due-story-device::before {
@@ -825,7 +834,9 @@ select {
 .due-story-panel {
   position: relative;
   z-index: 1;
-  min-height: 29.5rem;
+  height: 40.5rem;
+  min-height: 40.5rem;
+  overflow: hidden;
   border-radius: 1.5rem;
   padding: 1.5rem;
   box-shadow: inset 0 1px 0 rgba(255, 249, 239, 0.48);
@@ -848,6 +859,24 @@ select {
     ),
     #11100d;
   color: white;
+}
+
+.due-story-panel--showcase {
+  border: 1px solid rgba(234, 216, 173, 0.18);
+  background:
+    radial-gradient(
+      ellipse at 78% 0%,
+      rgba(184, 155, 98, 0.18),
+      transparent 42%
+    ),
+    linear-gradient(145deg, rgba(255, 249, 239, 0.055), transparent 38%),
+    #11100d;
+  color: white;
+}
+
+.due-story-panel--result {
+  display: flex;
+  flex-direction: column;
 }
 
 .due-stage-shell {
@@ -1042,6 +1071,27 @@ select {
     left: 0;
     width: 100%;
     transform: none;
+  }
+
+  .due-story-device {
+    height: 43rem;
+    min-height: 43rem;
+  }
+
+  .due-story-state,
+  .due-story-panel {
+    height: 41.5rem;
+    min-height: 41.5rem;
+  }
+
+  .due-story-panel {
+    overflow-y: auto;
+    padding: 1rem;
+    scrollbar-width: none;
+  }
+
+  .due-story-panel::-webkit-scrollbar {
+    display: none;
   }
 }
 

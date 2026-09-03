@@ -64,7 +64,7 @@ export function ExpiryExperience() {
 
   return (
     <section
-      className="due-workspace due-scroll-depth mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 lg:px-12 lg:py-28"
+      className="due-workspace due-scroll-depth mx-auto w-full max-w-7xl px-5 pb-24 pt-14 sm:px-8 lg:px-12 lg:pb-28 lg:pt-16"
       id="check-expiry"
     >
       <div className="relative mb-12 grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(18rem,0.45fr)] lg:items-end">
