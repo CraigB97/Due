@@ -384,7 +384,7 @@ const sourceModes = [
 function ProcessVisual({ step }: { step: number }) {
   if (step === 0) {
     return (
-      <div className="due-story-panel due-story-panel--showcase">
+      <div className="due-story-panel due-story-panel--showcase due-story-panel--source">
         <div className="flex flex-col gap-6 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm font-medium text-[color:var(--gold-soft)]">
@@ -426,7 +426,7 @@ function ProcessVisual({ step }: { step: number }) {
 
         <div className="mt-6">
           <p className="text-sm font-semibold text-white">Text</p>
-          <div className="mt-3 min-h-44 rounded-2xl border border-[#ead8ad]/16 bg-[#efe5d5]/12 px-4 py-4 text-base leading-7 text-[color:var(--surface)] shadow-[inset_0_1px_0_rgba(255,249,239,0.05)]">
+          <div className="due-story-input-preview mt-3 min-h-44 rounded-2xl border border-[#ead8ad]/16 bg-[#efe5d5]/12 px-4 py-4 text-base leading-7 text-[color:var(--surface)] shadow-[inset_0_1px_0_rgba(255,249,239,0.05)]">
             My AWS certification expires on 18 February 2027
           </div>
         </div>
@@ -449,7 +449,7 @@ function ProcessVisual({ step }: { step: number }) {
 
   if (step === 1) {
     return (
-      <div className="due-story-panel due-story-panel--showcase">
+      <div className="due-story-panel due-story-panel--showcase due-story-panel--processing">
         <div className="flex items-start gap-4">
           <DueLogo className="h-12 w-12 rounded-2xl" decorative />
           <div>
@@ -582,7 +582,7 @@ function ProcessVisual({ step }: { step: number }) {
   }
 
   return (
-    <div className="due-story-panel due-story-panel--showcase">
+    <div className="due-story-panel due-story-panel--showcase due-story-panel--protected">
       <article className="rounded-[1.35rem] border border-[#ead8ad]/18 bg-[#fff9ef] p-5 text-[color:var(--obsidian)] shadow-2xl shadow-black/20 sm:p-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div>

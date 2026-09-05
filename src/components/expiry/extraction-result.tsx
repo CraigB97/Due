@@ -91,8 +91,8 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
   }
 
   return (
-    <div className="due-depth-card due-reveal overflow-hidden rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--surface)] shadow-2xl shadow-black/10">
-      <div className="due-result-header bg-[color:var(--obsidian)] p-5 sm:p-7">
+    <div className="due-result-shell due-depth-card due-reveal overflow-hidden rounded-[1.5rem] border border-[#ead8ad]/22 bg-[#11100d] text-white shadow-2xl shadow-black/24">
+      <div className="due-result-header border-b border-white/10 p-5 sm:p-7">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm font-medium text-[color:var(--gold-soft)]">
@@ -113,19 +113,19 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
       </div>
 
       <div className="p-5 sm:p-7">
-        <div className="due-result-expiry due-depth-card rounded-[1.25rem] border border-[#d9c6a5] bg-[#f7efe2] p-5">
-          <div className="flex items-center gap-3 text-sm font-semibold text-[color:var(--muted)]">
+        <div className="due-result-expiry due-depth-card rounded-[1.25rem] border border-[#ead8ad]/20 bg-[#efe5d5]/10 p-5 shadow-[inset_0_1px_0_rgba(255,249,239,0.05)]">
+          <div className="flex items-center gap-3 text-sm font-semibold text-white/58">
             <CalendarClock
               aria-hidden="true"
-              className="h-4 w-4 text-[color:var(--accent)]"
+              className="h-4 w-4 text-[color:var(--gold-soft)]"
             />
             Expires
           </div>
-          <p className="mt-3 text-5xl font-semibold leading-none text-[color:var(--obsidian)] sm:text-6xl">
+          <p className="mt-3 text-5xl font-semibold leading-none text-[color:var(--surface)] sm:text-6xl">
             {result.expiryDate ?? "Not detected"}
           </p>
           {isExtracted && (
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-[color:var(--surface)] px-3 py-1.5 text-sm font-semibold text-[color:var(--accent-strong)]">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[color:var(--gold)]/22 bg-[color:var(--gold)]/12 px-3 py-1.5 text-sm font-semibold text-[color:var(--gold-soft)]">
               <Check aria-hidden="true" className="h-4 w-4" />
               Ready for Due to remember
             </p>
@@ -135,13 +135,13 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
         <div className="due-result-details mt-4 grid gap-3 md:grid-cols-3">
           {resultRows.map((row) => (
             <div
-              className="rounded-2xl border border-[#e4d3b8] bg-[color:var(--surface-soft)] px-4 py-3"
+              className="rounded-2xl border border-[#ead8ad]/14 bg-[#efe5d5]/10 px-4 py-3"
               key={row.label}
             >
-              <span className="text-xs font-medium text-[color:var(--muted)]">
+              <span className="text-xs font-medium text-white/52">
                 {row.label}
               </span>
-              <span className="mt-1 block text-sm font-semibold text-[#161513]">
+              <span className="mt-1 block text-sm font-semibold text-white">
                 {row.value}
               </span>
             </div>
@@ -149,8 +149,8 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
         </div>
 
         {result.detectedInformation.length > 0 && (
-          <div className="due-result-details mt-6 rounded-2xl bg-[rgba(239,215,157,0.36)] p-4">
-            <p className="text-sm font-semibold text-[#5b421d]">
+          <div className="due-result-details mt-6 rounded-2xl border border-[#ead8ad]/14 bg-[#ead8ad]/10 p-4">
+            <p className="text-sm font-semibold text-[color:var(--gold-soft)]">
               Detected information
             </p>
             <div className="mt-3 space-y-2">
@@ -159,8 +159,8 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
                   className="flex flex-col gap-1 text-sm leading-6 sm:flex-row sm:justify-between sm:gap-6"
                   key={item.label}
                 >
-                  <span className="text-[#7b6133]">{item.label}</span>
-                  <span className="font-medium text-[#4d3718]">
+                  <span className="text-white/52">{item.label}</span>
+                  <span className="font-medium text-white/82">
                     {item.value}
                   </span>
                 </div>
@@ -174,7 +174,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
             <>
               {trackState === "saved" ? (
                 <Link
-                  className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)] sm:w-auto"
+                  className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--gold)] px-6 text-sm font-semibold text-[color:var(--obsidian)] shadow-lg shadow-black/25 hover:bg-[color:var(--gold-soft)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.22)] sm:w-auto"
                   href="/dashboard"
                 >
                   <Check aria-hidden="true" className="h-4 w-4" />
@@ -182,7 +182,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
                 </Link>
               ) : (
                 <button
-                  className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--gold)] px-6 text-sm font-semibold text-[color:var(--obsidian)] shadow-lg shadow-black/25 hover:bg-[color:var(--gold-soft)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.22)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                   disabled={isPending}
                   onClick={handleTrack}
                   type="button"
@@ -192,7 +192,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
                 </button>
               )}
               <button
-                className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[color:var(--line)] bg-[color:var(--surface-soft)] px-6 text-sm font-semibold text-[#161513] hover:border-[#d2bf9f] hover:bg-[#f7eddf] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] sm:w-auto"
+                className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.06] px-6 text-sm font-semibold text-white/76 hover:border-[#ead8ad]/36 hover:text-white focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] sm:w-auto"
                 type="button"
               >
                 <CalendarPlus aria-hidden="true" className="h-4 w-4" />
@@ -201,7 +201,7 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
             </>
           )}
           <button
-            className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-[color:var(--muted)] hover:text-[#161513] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] sm:w-auto"
+            className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-semibold text-white/52 hover:text-white focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] sm:w-auto"
             onClick={onReset}
             type="button"
           >
@@ -215,21 +215,25 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
             aria-live="polite"
             className={`mt-5 rounded-2xl border p-4 ${
               trackState === "error"
-                ? "border-[#d8a06e] bg-[#fff2df]"
-                : "border-[#d9c6a5] bg-[#f7efe2]"
+                ? "border-[#d8a06e]/36 bg-[#7a4115]/22"
+                : "border-[#ead8ad]/18 bg-[#efe5d5]/10"
             }`}
             role={trackState === "error" ? "alert" : "status"}
           >
-            <p className="text-sm font-semibold text-[#161513]">
+            <p
+              className={`text-sm font-semibold ${
+                trackState === "error" ? "text-[#ffd9bd]" : "text-white"
+              }`}
+            >
               {trackMessage}
             </p>
             {trackState === "auth_required" && (
-              <div className="mt-4 max-w-md">
+              <div className="mt-4 max-w-md rounded-2xl bg-[color:var(--surface)] p-4 text-[color:var(--obsidian)]">
                 <EmailSignInForm onSignedIn={handleTrack} />
               </div>
             )}
             {trackState === "saved" && (
-              <p className="mt-2 text-sm leading-6 text-[color:var(--muted)]">
+              <p className="mt-2 text-sm leading-6 text-white/58">
                 You can return to your Due Vault later and see the reminder
                 schedule whenever you need certainty.
               </p>
@@ -237,14 +241,14 @@ export function ExtractionResult({ result, onReset }: ExtractionResultProps) {
             {trackState === "upgrade_required" && (
               <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
-                  className="due-tactile inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-5 text-sm font-semibold text-white hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)]"
+                  className="due-tactile inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[color:var(--gold)] px-5 text-sm font-semibold text-[color:var(--obsidian)] hover:bg-[color:var(--gold-soft)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.22)]"
                   href="/pricing"
                 >
                   <Crown aria-hidden="true" className="h-4 w-4" />
                   Upgrade to Pro · {pricingConfig.pro.price}{" "}
                   {pricingConfig.pro.interval}
                 </Link>
-                <p className="text-sm leading-6 text-[color:var(--muted)]">
+                <p className="text-sm leading-6 text-white/58">
                   {upgradeExplanation}
                 </p>
               </div>

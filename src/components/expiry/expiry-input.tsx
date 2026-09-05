@@ -80,7 +80,7 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
 
     if (mode === "upload") {
       if (!file) {
-        setError("Add a PDF, image, or certificate file for Due to check.");
+        setError("Choose a certificate file for Due to check.");
         return;
       }
 
@@ -122,25 +122,25 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
 
   return (
     <form
-      className="due-depth-card due-reveal rounded-[1.5rem] border border-[color:var(--gold)]/22 bg-[color:var(--surface)] p-5 shadow-[0_30px_90px_rgba(17,16,13,0.18)] sm:p-7"
+      className="due-capture-card due-depth-card due-reveal rounded-[1.5rem] border border-[#ead8ad]/22 bg-[#11100d] p-5 text-white shadow-[0_34px_100px_rgba(0,0,0,0.32)] sm:p-7"
       onSubmit={handleSubmit}
     >
-      <div className="flex flex-col gap-6 border-b border-[#e9e1d4] pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-6 border-b border-white/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-sm font-medium text-[color:var(--accent-strong)]">
+          <p className="text-sm font-medium text-[color:var(--gold-soft)]">
             Check an expiry
           </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-normal text-[#111111]">
+          <h2 className="mt-2 text-2xl font-semibold tracking-normal text-white">
             Give Due something that expires.
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[color:var(--muted)]">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/58">
             {modeDescription}
           </p>
         </div>
 
         <div
           aria-label="Choose source type"
-          className="due-source-switch grid grid-cols-3 gap-1 rounded-2xl border border-[#e9e1d4] bg-[#f8f3eb] p-1 sm:rounded-full sm:gap-2"
+          className="due-source-switch grid grid-cols-3 gap-1 rounded-2xl border border-white/10 bg-white/[0.045] p-1 sm:rounded-full sm:gap-2"
         >
           {modes.map((item) => {
             const Icon = item.icon;
@@ -152,8 +152,8 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
                 aria-pressed={isActive}
                 className={`due-source-tab due-tactile inline-flex h-10 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.16)] ${
                   isActive
-                    ? "bg-[color:var(--surface)] text-[color:var(--accent-strong)] shadow-sm shadow-black/[0.04]"
-                    : "text-[color:var(--muted)] hover:bg-[color:var(--surface-soft)] hover:text-[#161513]"
+                    ? "bg-[color:var(--surface)] text-[color:var(--accent-strong)] shadow-sm shadow-black/20"
+                    : "text-white/54 hover:bg-white/[0.06] hover:text-white"
                 }`}
                 key={item.value}
                 onClick={() => {
@@ -181,14 +181,14 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
           transition={{ duration: 0.22, ease: dueEaseSoft }}
         >
           {mode === "upload" && (
-            <label className="due-depth-card group flex min-h-60 cursor-pointer flex-col items-center justify-center rounded-[1.25rem] border border-dashed border-[#d8cec0] bg-[color:var(--surface-soft)] px-5 py-8 text-center transition duration-200 hover:border-[color:var(--accent)] hover:bg-[color:var(--surface)] hover:shadow-lg hover:shadow-black/5">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[color:var(--surface)] text-[color:var(--accent)] shadow-sm shadow-black/[0.04] transition group-hover:scale-105">
+            <label className="due-depth-card group flex min-h-60 cursor-pointer flex-col items-center justify-center rounded-[1.25rem] border border-dashed border-[#ead8ad]/24 bg-[#efe5d5]/10 px-5 py-8 text-center transition duration-200 hover:border-[color:var(--gold)]/58 hover:bg-[#efe5d5]/14 hover:shadow-lg hover:shadow-black/20">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-[#ead8ad]/18 bg-[#ead8ad]/10 text-[color:var(--gold-soft)] shadow-sm shadow-black/20 transition group-hover:scale-105">
                 <FileUp aria-hidden="true" className="h-7 w-7" />
               </span>
-              <span className="mt-4 text-base font-semibold text-[#161513]">
-                {file?.name || "Choose a PDF, image, or certificate"}
+              <span className="mt-4 text-base font-semibold text-white">
+                {file?.name || "Choose a certificate file"}
               </span>
-              <span className="mt-2 text-sm leading-6 text-[color:var(--muted)]">
+              <span className="mt-2 max-w-md text-sm leading-6 text-white/56">
                 Certificates can be checked today. PDF and image understanding
                 will arrive in a later phase.
               </span>
@@ -203,9 +203,9 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
 
           {mode === "url" && (
             <label className="block">
-              <span className="text-sm font-semibold text-[#161513]">URL</span>
+              <span className="text-sm font-semibold text-white">URL</span>
               <input
-                className="mt-3 h-14 w-full rounded-2xl border border-[#e4dccf] bg-[color:var(--surface-soft)] px-4 text-base text-[#161513] outline-none transition placeholder:text-[#9a958d] focus:border-[color:var(--accent)] focus:bg-[color:var(--surface)] focus:ring-4 focus:ring-[rgba(185,147,74,0.16)]"
+                className="mt-3 h-14 w-full rounded-2xl border border-[#ead8ad]/16 bg-[#efe5d5]/10 px-4 text-base text-[color:var(--surface)] outline-none transition placeholder:text-white/34 focus:border-[color:var(--gold)]/70 focus:bg-[#efe5d5]/14 focus:ring-4 focus:ring-[rgba(185,147,74,0.18)]"
                 onChange={(event) => setUrl(event.target.value)}
                 placeholder="example.com"
                 type="text"
@@ -216,9 +216,9 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
 
           {mode === "text" && (
             <label className="block">
-              <span className="text-sm font-semibold text-[#161513]">Text</span>
+              <span className="text-sm font-semibold text-white">Text</span>
               <textarea
-                className="mt-3 min-h-44 w-full resize-none rounded-2xl border border-[#e4dccf] bg-[color:var(--surface-soft)] px-4 py-4 text-base leading-7 text-[#161513] outline-none transition placeholder:text-[#9a958d] focus:border-[color:var(--accent)] focus:bg-[color:var(--surface)] focus:ring-4 focus:ring-[rgba(185,147,74,0.16)]"
+                className="mt-3 min-h-44 w-full resize-none rounded-2xl border border-[#ead8ad]/16 bg-[#efe5d5]/10 px-4 py-4 text-base leading-7 text-[color:var(--surface)] outline-none transition placeholder:text-white/34 focus:border-[color:var(--gold)]/70 focus:bg-[#efe5d5]/14 focus:ring-4 focus:ring-[rgba(185,147,74,0.18)]"
                 onChange={(event) => setText(event.target.value)}
                 placeholder="My AWS certification expires on 18 February 2027"
                 value={text}
@@ -230,7 +230,7 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
 
       {error && (
         <p
-          className="mt-4 rounded-2xl bg-[#fff2df] px-4 py-3 text-sm font-medium text-[#7a4115]"
+          className="mt-4 rounded-2xl border border-[#d8a06e]/36 bg-[#7a4115]/22 px-4 py-3 text-sm font-medium text-[#ffd9bd]"
           role="alert"
         >
           {error}
@@ -239,13 +239,13 @@ export function ExpiryInput({ onSubmit }: ExpiryInputProps) {
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
-          className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--obsidian)] px-6 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[color:var(--charcoal)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.18)] sm:w-auto"
+          className="due-tactile inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[color:var(--gold)] px-6 text-sm font-semibold text-[color:var(--obsidian)] shadow-lg shadow-black/25 hover:bg-[color:var(--gold-soft)] focus:outline-none focus:ring-4 focus:ring-[rgba(185,147,74,0.22)] sm:w-auto"
           type="submit"
         >
           Understand expiry
           <Send aria-hidden="true" className="h-4 w-4" />
         </button>
-        <p className="text-sm leading-6 text-[color:var(--muted)]">
+        <p className="text-sm leading-6 text-white/54">
           No account required to check. You choose what Due remembers.
         </p>
       </div>

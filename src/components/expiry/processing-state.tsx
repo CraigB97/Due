@@ -30,7 +30,7 @@ export function ProcessingState({ mode }: ProcessingStateProps) {
   return (
     <div
       aria-live="polite"
-      className="due-depth-card due-reveal overflow-hidden rounded-[1.5rem] border border-[color:var(--line)] bg-[color:var(--obsidian)] p-5 shadow-2xl shadow-black/18 sm:p-7"
+      className="due-capture-card due-depth-card due-reveal overflow-hidden rounded-[1.5rem] border border-[#ead8ad]/22 bg-[#11100d] p-5 shadow-2xl shadow-black/24 sm:p-7"
       role="status"
     >
       <div className="flex items-start gap-4">

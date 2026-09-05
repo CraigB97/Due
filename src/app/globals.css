@@ -697,6 +697,29 @@ select {
   z-index: 1;
 }
 
+.due-capture-card,
+.due-result-shell {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 78% 0%,
+      rgba(184, 155, 98, 0.16),
+      transparent 42%
+    ),
+    linear-gradient(145deg, rgba(255, 249, 239, 0.055), transparent 38%),
+    #11100d;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 249, 239, 0.08);
+}
+
+.due-capture-card > *,
+.due-result-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
 .due-story-stage {
   position: relative;
   z-index: 1;
@@ -877,6 +900,35 @@ select {
 .due-story-panel--result {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+}
+
+.due-story-panel--source {
+  display: flex;
+  flex-direction: column;
+}
+
+.due-story-panel--source > div:nth-child(2) {
+  flex: 1;
+}
+
+.due-story-input-preview {
+  height: calc(100% - 2rem);
+}
+
+.due-story-panel--processing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.due-story-panel--protected {
+  display: flex;
+  align-items: center;
+}
+
+.due-story-panel--protected > article {
+  width: 100%;
 }
 
 .due-stage-shell {
@@ -894,7 +946,7 @@ select {
 }
 
 .due-source-switch {
-  box-shadow: inset 0 1px 0 rgba(255, 249, 239, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 249, 239, 0.08);
 }
 
 .due-source-tab {
